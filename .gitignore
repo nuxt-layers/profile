@@ -1,3 +1,39 @@
+# Local dependencies and tool caches
+node_modules/
+.pnpm-store/
+.npm/
+.eslintcache
+.stylelintcache
+*.tsbuildinfo
+
+# Local environment and credentials (never commit secrets)
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Logs and disposable verification output
+*.log
+coverage/
+.nyc_output/
+test-results/
+playwright-report/
+
+# Local framework output and caches
+.nuxt/
+.output/
+.nitro/
+.vite/
+.cache/
+
+# Local operating system files
+.DS_Store
+Thumbs.db
+
+# Keep lockfiles and required distribution outputs tracked.
+# Add other disposable paths only where the owner confirms they are not required.
+
+# Repository-specific exclusions
 # ============================================================================
 # .gitignore: Nuxt 4 Monorepo (PNPM Workspace) Starter Template
 # ----------------------------------------------------------------------------

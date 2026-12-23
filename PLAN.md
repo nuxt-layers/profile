@@ -20,6 +20,9 @@
 | 13. Clock adoption | Layer Standard §5: Clock (`@nuxt-layers/clock`) required and extended; `ProfileClock` becomes Clock's `ClockPort`, `{ now(): string }`; every time kept, judged or shown goes through Clock (`server/internal/clock.ts`, `useClock()` on the pages); `requestDueAt` and Profile's own `Date` arithmetic and formatting removed; hosts need Node.js 26.13 and Nuxt 4.6. Open: zone-name validation for `zoneinfo`, raised with Clock ([specification](docs/contracts.md) §16) | Complete, one gap open |
 | 14. Wording sweep | The remaining documents, comments and presentation text that still describe other layers as built in | Planned |
 | 14. Shared-shape adoption | Adopt `resolveCaller`, `decide` and `send` once ADR-0012 §2a is decided (the caller's sign-in time, the mail channel), in the same change as the host's adapters | Waiting on architecture |
+| 15. Version 3 specification | Complete public contract, declarations and repository instructions for the approved design ([contract](CONTRACT.md)) | This change |
+| 16. Version 3 test specification | The test specification the engineering standard requires, under `docs/` | Planned |
+| 17. Version 3 delivery | The **[3]** items: PostgreSQL 18; preferences and overrides; member name search; import and exports; rights parts; protected operator endpoints and pages; claim assistance; measures and health | Planned |
 
 ## Dependencies on other capabilities
 

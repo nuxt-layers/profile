@@ -6,7 +6,17 @@
   "provides": [
     {
       "capability": "Profile",
-      "contractVersion": "2"
+      "contractVersion": "2",
+      "interfaces": [
+        "profile-composition",
+        "profile-server",
+        "profile-commands",
+        "profile-http",
+        "profile-events",
+        "profile-permissions",
+        "profile-presentation",
+        "profile-testing"
+      ]
     }
   ],
   "requires": [
@@ -30,9 +40,9 @@
     },
     {
       "capability": "Authorisation",
-      "contractVersion": "3",
+      "contractVersion": "5",
       "optional": true,
-      "purpose": "whether a viewer may see a group's suspended members by name, through the host's access-decision port; there is no package dependency"
+      "purpose": "whether a viewer may see a group's suspended members by name, through Profile's own access-decision port, which the host adapts to the access decision; there is no package dependency"
     },
     {
       "capability": "SemanticPresentationTheme",
@@ -52,35 +62,43 @@
   "ports": [
     {
       "port": "ProfileDatabase",
-      "optional": false
+      "optional": false,
+      "purpose": "the host PostgreSQL connections; Profile owns its schema and migrations"
     },
     {
       "port": "ProfileKeyWrapper",
-      "optional": false
+      "optional": false,
+      "purpose": "wraps each person's data key with a versioned host key"
     },
     {
       "port": "ProfileDisclosureContext",
-      "optional": false
+      "optional": false,
+      "purpose": "the directory's answer on relationship, standing and departure policy at every lookup"
     },
     {
       "port": "ProfileSubjectResolver",
-      "optional": false
+      "optional": true,
+      "purpose": "the signed-in person for the HTTP endpoints; without it they answer unavailable"
     },
     {
       "port": "ProfileRequestCoordinator",
-      "optional": true
+      "optional": true,
+      "purpose": "export bundles for coordinated request parts; required when a part is declared coordinated"
     },
     {
       "port": "ProfileAccessDecision",
-      "optional": true
+      "optional": true,
+      "purpose": "permission checks for administration lookups"
     },
     {
       "port": "ProfileNotifier",
-      "optional": true
+      "optional": true,
+      "purpose": "delivery of contact-verification codes; without it verification is unavailable"
     },
     {
       "port": "ProfileClock",
-      "optional": true
+      "optional": true,
+      "purpose": "Clock's ClockPort; Clock's system clock without it"
     }
   ],
   "integration": {

@@ -4,14 +4,30 @@ Nuxt foundation layer (currently built on Nuxt 4) for the personal data that des
 
 Part of the `nuxt-layers` Identity and Access Management (IAM) suite, with `authentication`, `identity`, `authorisation` and `iam-integration`.
 
-Hosts compose it from [CONTRACT.md](CONTRACT.md) alone.
+[CONTRACT.md](CONTRACT.md), with the approved conceptual design ([resources](RESOURCES.md)), is the canonical record: hosts compose from it and the code is built from it.
+
+## Status
+
+| | |
+|---|---|
+| Implemented on `master` | Contract version 2, which the next development rounds rebuild from [CONTRACT.md](CONTRACT.md) |
+| Specified, not implemented | Version 3 target: all of [CONTRACT.md](CONTRACT.md). Items marked **[3]** are new in version 3 (preferences and contextual disclosure, group member name search, import, this source's part of rights cases, account-claim assistance, measures and protected operator endpoints) |
+| Releases and acceptance | No formal releases; no independent or integrated acceptance claimed |
+
+## Install
+
+```bash
+pnpm add "@nuxt-layers/profile@git+https://github.com/nuxt-layers/profile.git#master"
+```
+
+Needs Node.js 26.13 or later, `nuxt` ^4.6.0 and PostgreSQL 16 (18 for version 3). It brings Clock with it. The host supplies a database, a key wrapper and a directory's disclosure context, and for the endpoints a signed-in subject: see [Install](CONTRACT.md#install) and `examples/minimal-host`.
 
 ## Owns
 
 - The personal data that describes a person: names, contact details and personal preferences, keyed by an opaque identifier from the host's directory.
 - What each context may see (fellow group members, the tenant, nobody), under the person's control.
 - Applying each group's departure data policy (`keep-name`, `pseudonymise`, `anonymise`) to how a leaver is shown, and the leaver's right to anonymisation.
-- The person's requests for access, correction, export and erasure, coordinating the other suite members' parts.
+- The person's requests for access, restriction, correction and erasure: Profile's own part, and in version 2 also tracking the parts the host declares.
 - Anonymisation by unlinking: deleting the record that links an identifier to a person, so other capabilities' data never needs rewriting.
 
 ## Never owns
@@ -40,15 +56,17 @@ Profile may hold the same email address as a sign-in identifier held by the host
 
 ## Documentation
 
-- [Contract](CONTRACT.md): how a host installs, configures and composes Profile
-- [Specification](docs/contracts.md): the record, disclosure, departures, encryption and erasure, events, ports and server functions in detail
+- [Contract](CONTRACT.md): everything a host or consumer may call, and what a substitute must do
+- [Contributing](CONTRIBUTING.md) and [agent instructions](AGENTS.md)
+- [Version 2 specification](docs/contracts.md): maintainer notes on the code being replaced; not canonical
 - [Threat model](docs/threat-model.md): control register and gaps
 - [Storage register](STORAGE-REGISTER.md), [design decisions](docs/design-decisions.md), [plan](PLAN.md) and [changelog](CHANGELOG.md)
-- [Resources](RESOURCES.md): the governing decisions and suite processes Profile relies on, at the revisions reviewed
+- [Resources](RESOURCES.md): the governing documents, provider contracts and standards, at the revisions reviewed
+- Declarations: [capability](capability.json), [infrastructure](infrastructure-requirements.json) and [toolchain](toolchain.json)
 
 ## Commands
 
-Development uses Node.js 26 and pnpm 12 through Corepack (`corepack enable`).
+Development uses Node.js 26 and pnpm 12 through Corepack (`corepack enable`). Contributors and agents follow [AGENTS.md](AGENTS.md) on when checks are run.
 
 - `pnpm install`, then `pnpm dev:prepare`
 - `pnpm check`: typecheck and tests. The PostgreSQL suite needs `PROFILE_TEST_DATABASE_URL` (admin URL of a local, disposable PostgreSQL 16); it skips locally without it and fails in CI

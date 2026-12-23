@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "artefact": "profile",
+  "requirements": [
+    {
+      "id": "owned-database",
+      "kind": "database",
+      "port": "database",
+      "contract": "CONTRACT.md",
+      "compatibility": "pg-compatible pool; owner-scoped schema (default `profile`) with a migration role and a least-privilege runtime role; durable logged tables; backup and point-in-time recovery (acceptance gate DB-01). PostgreSQL 16 for the implemented version 2; PostgreSQL 18 for the version 3 target",
+      "optional": false,
+      "failureBehavior": "Refuse affected operations with `unavailable`; never fall back to memory, files or another store."
+    },
+    {
+      "id": "person-key-wrapping",
+      "kind": "key-management",
+      "port": "keyWrapper",
+      "contract": "CONTRACT.md",
+      "compatibility": "Versioned wrap and unwrap of 256-bit data keys bound to the identity, with keys held in installation secret management, a KMS, HSM or vault; old versions kept while any live key or backup needs them",
+      "optional": false,
+      "failureBehavior": "Refuse affected reads and writes with `unavailable`; no default or generated key."
+    },
+    {
+      "id": "trusted-time",
+      "kind": "trusted-time",
+      "port": "clock",
+      "contract": "CONTRACT.md",
+      "compatibility": "UTC instants through Clock's ClockPort; the system clock is used when the host passes none (acceptance gate UTC-01 for an assured environment)",
+      "optional": false,
+      "failureBehavior": "Refuse time-dependent operations with `unavailable`."
+    },
+    {
+      "id": "scheduled-execution",
+      "kind": "scheduler",
+      "port": "profileTasks",
+      "contract": "CONTRACT.md",
+      "compatibility": "Runs each declared task at its interval (maintenance every 300 seconds); relays the outbox; safe to run on one worker or several",
+      "optional": false,
+      "failureBehavior": "Holds, escalations, expiries and retention are delayed; no record is lost and the next run catches up."
+    },
+    {
+      "id": "https-ingress",
+      "kind": "https-ingress",
+      "port": "NUXT_PROFILE_BASE_URL",
+      "contract": "CONTRACT.md",
+      "compatibility": "HTTPS origin of the host for the `/api/profile/*` endpoints and pages",
+      "optional": true,
+      "failureBehavior": "Refuse state-changing requests whose origin does not match.",
+      "absenceBehavior": "Headless use through server functions only; state-changing requests are refused."
+    },
+    {
+      "id": "event-custody",
+      "kind": "message-handoff",
+      "port": "relayProfileOutbox",
+      "contract": "CONTRACT.md",
+      "compatibility": "At-least-once publication by the host to its consumers or broker, acknowledged only on durable custody",
+      "optional": true,
+      "failureBehavior": "Events stay in the outbox and are relayed again.",
+      "absenceBehavior": "Events accumulate in the outbox; consumers cannot drop cached names, so a host with consumers must relay."
+    },
+    {
+      "id": "email-code-delivery",
+      "kind": "mail-delivery",
+      "port": "notifier",
+      "contract": "CONTRACT.md",
+      "compatibility": "Delivery of a verification code to an email address with a scoped outcome, through a mail provider the host selects (Mailer or a conforming port); synthetic transport only in development",
+      "optional": true,
+      "failureBehavior": "The code is not counted as sent; the address stays unverified and editable.",
+      "absenceBehavior": "Email verification is unavailable."
+    },
+    {
+      "id": "sms-code-delivery",
+      "kind": "message-delivery",
+      "port": "notifier",
+      "contract": "CONTRACT.md",
+      "compatibility": "Delivery of a verification code to an E.164 number through a message provider the host selects",
+      "optional": true,
+      "failureBehavior": "The code is not counted as sent; the number stays unverified and editable.",
+      "absenceBehavior": "Telephone verification is unavailable."
+    }
+  ]
+}

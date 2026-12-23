@@ -2,6 +2,15 @@
 
 > **In short:** major changes to `@nuxt-layers/profile`, newest first. Formal releases are suspended during development (ADR-0008); consumers follow `master`.
 
+## 2026-12-23
+
+Documentation and declarations only: no code, behaviour or published interface changes.
+
+- `CONTRACT.md` is now a complete **version 3 target** (`3.0.0-target`). Unmarked items describe version 2 as implemented; items marked **[3]** are **not implemented**. Version 3 keeps every version 2 export, endpoint, event and error code; its differences are listed in the contract.
+- Added `AGENTS.md` (now the agent instructions; `CLAUDE.md` imports it), `CONTRIBUTING.md`, `infrastructure-requirements.json`, `toolchain.json` and the shared Git, editor and Node configuration from Development Tools.
+- `capability.json`: interface identifiers and port purposes added; the subject resolver is recorded as optional, as composition already treats it; Authorisation's contract version updated to 5.
+- `RESOURCES.md` moved to the current `nuxt-layers/architecture`; the earlier references are kept for the version 2 documents.
+
 ## 2026-11-09
 
 - Housekeeping: the repository keeps only `master`. The 1.0.0 and 1.1.0 releases are recorded in this changelog only; no release tags or release branches are kept.

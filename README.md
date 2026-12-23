@@ -4,14 +4,14 @@ Nuxt foundation layer (currently built on Nuxt 4) for the personal data that des
 
 Part of the `nuxt-layers` Identity and Access Management (IAM) suite, with `authentication`, `identity`, `authorisation` and `iam-integration`.
 
-Hosts compose it from [CONTRACT.md](CONTRACT.md) alone.
+[CONTRACT.md](CONTRACT.md), with the approved conceptual design ([resources](RESOURCES.md)), is the canonical record: hosts compose from it and the code is built from it.
 
 ## Status
 
 | | |
 |---|---|
-| Implemented on `master` | Contract version 2 |
-| Specified, not implemented | Version 3 target: the items marked **[3]** in [CONTRACT.md](CONTRACT.md) (preferences and contextual disclosure, group member name search, import, this source's part of rights cases, account-claim assistance, measures and protected operator endpoints) |
+| Implemented on `master` | Contract version 2, which the next development rounds rebuild from [CONTRACT.md](CONTRACT.md) |
+| Specified, not implemented | Version 3 target: all of [CONTRACT.md](CONTRACT.md). Items marked **[3]** are new in version 3 (preferences and contextual disclosure, group member name search, import, this source's part of rights cases, account-claim assistance, measures and protected operator endpoints) |
 | Releases and acceptance | No formal releases; no independent or integrated acceptance claimed |
 
 ## Install
@@ -58,7 +58,7 @@ Profile may hold the same email address as a sign-in identifier held by the host
 
 - [Contract](CONTRACT.md): everything a host or consumer may call, and what a substitute must do
 - [Contributing](CONTRIBUTING.md) and [agent instructions](AGENTS.md)
-- [Specification](docs/contracts.md): the record, disclosure, departures, encryption and erasure, events, ports and server functions in detail
+- [Version 2 specification](docs/contracts.md): maintainer notes on the code being replaced; not canonical
 - [Threat model](docs/threat-model.md): control register and gaps
 - [Storage register](STORAGE-REGISTER.md), [design decisions](docs/design-decisions.md), [plan](PLAN.md) and [changelog](CHANGELOG.md)
 - [Resources](RESOURCES.md): the governing documents, provider contracts and standards, at the revisions reviewed

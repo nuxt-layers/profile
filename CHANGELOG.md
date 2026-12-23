@@ -6,7 +6,7 @@
 
 Documentation and declarations only: no code, behaviour or published interface changes.
 
-- `CONTRACT.md` is now a complete **version 3 target** (`3.0.0-target`). Unmarked items describe version 2 as implemented; items marked **[3]** are **not implemented**. Version 3 keeps every version 2 export, endpoint, event and error code; its differences are listed in the contract.
+- `CONTRACT.md` is now a complete **version 3 target** (`3.0.0-target`) and, with the conceptual design, the canonical record the code is rebuilt from: exact definitions, operation behaviour, HTTP rules, components and stored data formats. Items marked **[3]** are new in version 3 and **not implemented**. Version 3 keeps every version 2 export, endpoint, event and error code; the deliberate differences in behaviour are listed under *Changes from the version 2 code*.
 - Added `AGENTS.md` (now the agent instructions; `CLAUDE.md` imports it), `CONTRIBUTING.md`, `infrastructure-requirements.json`, `toolchain.json` and the shared Git, editor and Node configuration from Development Tools.
 - `capability.json`: interface identifiers and port purposes added; the subject resolver is recorded as optional, as composition already treats it; Authorisation's contract version updated to 5.
 - `RESOURCES.md` moved to the current `nuxt-layers/architecture`; the earlier references are kept for the version 2 documents.

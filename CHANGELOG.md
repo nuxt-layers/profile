@@ -2,6 +2,12 @@
 
 > **In short:** major changes to `@nuxt-layers/profile`, newest first. Formal releases are suspended during development (ADR-0008); consumers follow `master`.
 
+## 2026-12-24
+
+Target contract only; nothing implemented.
+
+- **[3]** `findGroupMemberNames` accepts membership filters, which `ProfileMemberDirectory` declares and applies; `useProfile().groupMemberNames` calls it from the browser.
+
 ## 2026-12-23
 
 Documentation and declarations only: no code, behaviour or published interface changes.

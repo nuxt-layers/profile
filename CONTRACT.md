@@ -244,10 +244,16 @@ export interface ProfileEvidencePort {
     { state: 'accepted', receiptRef: string } | { state: 'rejected' | 'uncertain' | 'unavailable' }>
 }
 
+export interface ProfileMemberFilters {     // the meaning of each value is the directory's
+  kinds?: ('member' | 'guest')[], states?: string[], standings?: string[],
+  effectiveFrom?: string, effectiveTo?: string, owner?: boolean
+}
+
 export interface ProfileMemberDirectory {
   readonly sorts: readonly ('membership' | 'joined-ascending' | 'joined-descending')[]
+  readonly filters: readonly (keyof ProfileMemberFilters)[]   // applied by the directory before paging; may be empty
   listMembers(input: {
-    caller: ProfileCaller, groupId: string, sort: string, after: string | null,
+    caller: ProfileCaller, groupId: string, sort: string, filters?: ProfileMemberFilters, after: string | null,
     limit: number /* at most 200 */, correlationId: string,
   }): Promise<{ members: { membershipId: string, subjectId: string }[], nextCursor: string | null, revision: string, readAt: string }>
 }
@@ -417,7 +423,7 @@ resolveProfileDestination(i: Ctx & { subjectId: string, purpose: string, channel
     | { outcome: 'denied' }>
 
 // Group member names
-findGroupMemberNames(i: Ctx & { groupId: string, prefix: string /* 2–100 */, sort?: 'membership' | 'joined-ascending' | 'joined-descending', pageSize?: number /* 1–100, default 25 */, cursor?: string }):
+findGroupMemberNames(i: Ctx & { groupId: string, prefix: string /* 2–100 */, sort?: 'membership' | 'joined-ascending' | 'joined-descending', filters?: ProfileMemberFilters, pageSize?: number /* 1–100, default 25 */, cursor?: string }):
   Promise<{ groupId: string, matches: { membershipId: string, subjectId: string, displayName: DisplayName }[], complete: boolean, nextCursor: string | null, sourceRevision: string, observedAt: string }>
 
 // Import, export and correction
@@ -518,7 +524,7 @@ Base path `/api/profile` (`PROFILE_API_PREFIX`). Bodies and answers are JSON (CS
 
 There is no erasure, transfer, claim-evidence, destination or key endpoint. `/admin` endpoints answer `unavailable` unless `caller`, `access` and `evidence` are composed. **[3]** Bodies are at most 64 KiB (import 10 MiB), else 413.
 
-`useProfile()` is the browser client, for the user experience only: `me()`, `update(expectedVersion, changes)`, `setDisclosure(expectedVersion, settings)`, `anonymiseDeparture(groupId)`, `exportData()`, `displayNames(subjectIds, purpose, groupId?)`, `person(subjectId, groupId?)`, `departures()`, `requests()`, `openRequest(type)`, `requestArchive(requestId)`, `sendVerification(attribute)`, `confirmVerification(attribute, code)`.
+`useProfile()` is the browser client, for the user experience only: `me()`, `update(expectedVersion, changes)`, `setDisclosure(expectedVersion, settings)`, `anonymiseDeparture(groupId)`, `exportData()`, `displayNames(subjectIds, purpose, groupId?)`, `person(subjectId, groupId?)`, `departures()`, `requests()`, `openRequest(type)`, `requestArchive(requestId)`, `sendVerification(attribute)`, `confirmVerification(attribute, code)`, and **[3]** `groupMemberNames(input)`, which takes the `POST /group-member-names` body and returns its response.
 
 ### Pure functions and schemas
 
@@ -597,7 +603,7 @@ A part's order is `profile`, then declaration order, then parts no longer declar
 
 Defaults: `name` to `group`, everything else `nobody`, display name from `name`. An `administration` lookup also names a `suspended` fellow member, display name only, to a viewer the access decision allows. A person's anonymity choice overrides any departure policy and cannot be reversed for that departure. Without a departure policy the leaver is "Former member". Standing is read at every lookup and never cached. Hidden, unknown, malformed and erased people are answered alike, and batches keep input order. **[3]** Precedence: mandatory restriction and hold, standing and authority, purpose and field, base audience, narrower contextual choice; the most restrictive wins. An override applies only in its exact tenant, group and purpose.
 
-`findGroupMemberNames` **[3]** matches the start of the permitted display name, or of a word in it, case-insensitively after Unicode normalisation; never a withheld value, contact detail, neutral label or past name. It examines at most 1,000 members the caller may already list, returns at most 100 matches within 5 s, and reveals no withheld count. `complete: false` with no matches does not mean no match. The cursor is bound to viewer, group, sort and prefix, lasts 15 minutes and is re-authorised on use.
+`findGroupMemberNames` **[3]** matches the start of the permitted display name, or of a word in it, case-insensitively after Unicode normalisation; never a withheld value, contact detail, neutral label or past name. It examines at most 1,000 members the caller may already list, returns at most 100 matches within 5 s, and reveals no withheld count. `complete: false` with no matches does not mean no match. The cursor is bound to viewer, group, sort, filters and prefix, lasts 15 minutes and is re-authorised on use. Filters are passed to the member directory and narrow the members before matching and before the 1,000 limit; a filter the directory does not list is `validation-failed`, never ignored.
 
 `resolveProfileDestination` **[3]** permits a destination only when the purpose is registered for that channel, the person allows it (an absent choice allows nothing external), the contact is verified, constraints permit it, and standing and membership hold. `deferUntil` is the end of the person's quiet hours (the later instant in a repeated hour; the first valid instant in a skipped one). Resolve again immediately before sending; do not store the destination.
 

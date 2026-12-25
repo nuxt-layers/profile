@@ -2067,3 +2067,7 @@ export function resolveMessage(
   return formatMessage(template, params)
 }
 ```
+
+## Recruitment self-prefill binding (profile-query, target compatibility 3)
+
+The existing trusted Nitro server function `getOwnProfile({ subjectId }): Promise<ProfileOwnView | null>` is the `profile-query` binding for Recruitment self-prefill. No new function, endpoint, scope or grant. Use the verified signed-in caller's own subject only (never a candidate identifier, guest, recruiter lookup or arbitrary subject). Request under the specific permitted prefill purpose and current disclosure constraints, not a background import. Project only display name (name, or permitted given/family names), permitted locale and email/telephone where the corresponding verified attribute is true. Do not copy unrelated attributes or disclosure settings; missing or withheld fields remain absent. Null, failure, denied or unavailable means manual entry; a candidate confirms or edits the proposed local data, and Recruitment independently validates contact verification and owns the resulting record. No Profile write or inference of authority, age, suitability or membership. Current compatibility 2 declarations remain unchanged; this is an additive target 3 binding, not a claim of installed support.
